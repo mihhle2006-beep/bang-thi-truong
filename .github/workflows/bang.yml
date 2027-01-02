@@ -37,17 +37,17 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 200           # sáng 181', chiều 157'
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
         with:
           repository: ${{ vars.CANH_BAO_REPO || format('{0}/canh-bao-mua', github.repository_owner) }}
           persist-credentials: false
-      - uses: actions/setup-python@v6
+      - uses: actions/setup-python@v7
         with:
-          python-version: "3.11"
+          python-version: "3.14"
           cache: pip
       - name: Cache thư viện Python
         id: cache_py
-        uses: actions/cache@v5
+        uses: actions/cache@v6
         with:
           path: ${{ env.pythonLocation }}
           key: py-${{ runner.os }}-${{ env.pythonLocation }}-${{ hashFiles('requirements.txt') }}
